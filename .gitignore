@@ -1,0 +1,183 @@
+# Operating System Files
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# IDE & Editor Files
+# Visual Studio Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# JetBrains IDEs
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+[._]*.s[a-v][a-z]
+[._]*.sw[a-p]
+[._]s[a-rt-v][a-z]
+[._]ss[a-gi-z]
+[._]sw[a-p]
+Session.vim
+Sessionx.vim
+.netrwhist
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+
+# Node.js (if you add build tools later)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.npm
+.eslintcache
+.node_repl_history
+*.tgz
+.yarn-integrity
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Package Manager
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Build & Distribution
+dist/
+build/
+*.min.js
+*.min.css
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Temporary Files
+*.tmp
+*.temp
+*.cache
+.cache/
+
+# API Keys & Credentials (Important!)
+.env
+.env.local
+.env.*.local
+config.local.js
+secrets.json
+credentials.json
+*.key
+*.pem
+api-keys.txt
+
+# Testing
+coverage/
+.nyc_output/
+*.lcov
+
+# Documentation (optional - uncomment if you don't want to version these)
+# *.pdf
+# *.doc
+# *.docx
+
+# Backup Files
+*.bak
+*.backup
+*.swp
+*.swo
+*~.nib
+*.orig
+
+# Compressed Files (optional)
+# *.zip
+# *.tar.gz
+# *.rar
+# *.7z
+
+# Database Files (if you add local storage later)
+*.sqlite
+*.sqlite3
+*.db
+
+# Python (if you add Python tools later)
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+ENV/
+env/
+.venv
+
+# Dependencies
+bower_components/
+jspm_packages/
+
+# Optional: Browser Extension Artifacts
+*.crx
+*.xpi
+*.zip
+
+# Optional: Webpack/Bundler artifacts
+.cache/
+.parcel-cache/
+.webpack/
+
+# Optional: Local development
+local/
+.local/
+
+# Custom Project Files
+# Add any custom files or directories specific to your project here
+# Example:
+# /data/private/
+# /exports/

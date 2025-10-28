@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRYPTOMETER - Crypto Analytics Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>CRYPTOMETER</h2>
+            <div class="social-icons">
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-twitter"></i>
+                <i class="fab fa-github"></i>
+                <i class="fab fa-discord"></i>
+            </div>
+        </div>
+        <nav class="nav-menu">
+            <a href="#" class="nav-item active" data-page="dashboard">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-page="live-trades">
+                <i class="fas fa-chart-line"></i>
+                <span>Live Trades</span>
+            </a>
+            <a href="#" class="nav-item" data-page="historical">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Historical</span>
+            </a>
+            <a href="#" class="nav-item" data-page="alerts">
+                <i class="fas fa-bell"></i>
+                <span>Alerts</span>
+            </a>
+            <a href="#" class="nav-item" data-page="support">
+                <i class="fas fa-chart-pie"></i>
+                <span>Support Desk</span>
+            </a>
+            <a href="#" class="nav-item" data-page="api">
+                <i class="fas fa-file-alt"></i>
+                <span>API</span>
+            </a>
+            <a href="#" class="nav-item" data-page="settings">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Header -->
+        <header class="top-header">
+            <div class="search-container">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search cryptocurrencies...">
+                </div>
+                <div id="searchResults" class="search-results"></div>
+            </div>
+            <div class="header-actions">
+                <i class="fas fa-moon"></i>
+                <i class="fas fa-bell"></i>
+                <span>Login</span>
+                <span>Signup</span>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="content-wrapper">
+            <!-- Dashboard Page -->
+            <div id="dashboard-page" class="page active">
+                <!-- Market Overview -->
+                <section class="market-overview">
+                    <h2>Market Overview</h2>
+                    <div class="overview-grid">
+                        <div class="overview-card">
+                            <span class="label">Total Market Cap</span>
+                            <span class="value" id="totalMarketCap">$0</span>
+                        </div>
+                        <div class="overview-card">
+                            <span class="label">24h Volume</span>
+                            <span class="value" id="totalVolume">$0</span>
+                        </div>
+                        <div class="overview-card">
+                            <span class="label">BTC Dominance</span>
+                            <span class="value" id="btcDominance">0%</span>
+                        </div>
+                        <div class="overview-card">
+                            <span class="label">Active Coins</span>
+                            <span class="value" id="totalCoins">0</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Trading Portfolio Section -->
+                <section class="portfolio-section">
+                    <div class="portfolio-card">
+                        <h3><i class="fas fa-wallet"></i> Virtual Trading Portfolio</h3>
+                        <div class="portfolio-stats">
+                            <div class="portfolio-item">
+                                <span class="label">Balance (USDT)</span>
+                                <span class="value" id="usdtBalance">10,000.00</span>
+                            </div>
+                            <div class="portfolio-item">
+                                <span class="label">Crypto Holdings</span>
+                                <span class="value" id="cryptoHoldings">0 coins</span>
+                            </div>
+                            <div class="portfolio-item">
+                                <span class="label">Portfolio Value</span>
+                                <span class="value" id="portfolioValue">10,000.00</span>
+                            </div>
+                            <div class="portfolio-item">
+                                <span class="label">Profit/Loss</span>
+                                <span class="value" id="profitLoss">+0.00 (0%)</span>
+                            </div>
+                        </div>
+                        <div class="trading-buttons">
+                            <button class="trade-btn reset-btn" id="resetBtn"><i class="fas fa-redo"></i> RESET PORTFOLIO</button>
+                        </div>
+                    </div>
+
+                    <!-- Transaction History -->
+                    <div class="transaction-card">
+                        <h3><i class="fas fa-history"></i> Transaction History</h3>
+                        <div class="transaction-list" id="transactionList">
+                            <p class="no-transactions">No transactions yet. Start trading!</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Cryptocurrency Table -->
+                <section class="crypto-table-section">
+                    <div class="section-header">
+                        <h2>All Cryptocurrencies</h2>
+                        <div class="table-filters">
+                            <button class="filter-btn active" data-filter="all">All</button>
+                            <button class="filter-btn" data-filter="gainers">Top Gainers</button>
+                            <button class="filter-btn" data-filter="losers">Top Losers</button>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="crypto-table" id="cryptoTable">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Name</th>
+                                    <th>Price</th>
+                                    <th>24h Change</th>
+                                    <th>24h Volume</th>
+                                    <th>Market Cap</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cryptoTableBody">
+                                <!-- Populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Live Trades Page -->
+            <div id="live-trades-page" class="page">
+                <section class="live-trades-section">
+                    <h2><i class="fas fa-bolt"></i> Live Trading Activity</h2>
+                    <p class="page-description">Real-time trade execution across all exchanges</p>
+
+                    <div class="trades-container" id="liveTradesContainer">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- Historical Page -->
+            <div id="historical-page" class="page">
+                <section class="historical-section">
+                    <h2><i class="fas fa-chart-area"></i> Historical Price Data</h2>
+                    <p class="page-description">View historical price movements with customizable time ranges and intervals</p>
+
+                    <div class="historical-controls">
+                        <div class="control-group">
+                            <label>Select Cryptocurrency:</label>
+                            <select id="historicalCryptoSelect" class="crypto-select">
+                                <!-- Populated by JavaScript -->
+                            </select>
+                        </div>
+
+                        <div class="control-group">
+                            <label>Time Range:</label>
+                            <select id="historicalTimeRange" class="crypto-select">
+                                <option value="24h">24 Hours</option>
+                                <option value="7d">7 Days</option>
+                                <option value="30d">30 Days</option>
+                                <option value="3m">3 Months</option>
+                                <option value="6m">6 Months</option>
+                                <option value="1y" selected>1 Year</option>
+                                <option value="2y">2 Years</option>
+                                <option value="all">All Time</option>
+                            </select>
+                        </div>
+
+                        <div class="control-group">
+                            <label>Interval:</label>
+                            <select id="historicalInterval" class="crypto-select">
+                                <!-- Populated dynamically based on time range -->
+                            </select>
+                        </div>
+
+                        <button class="btn-refresh" id="refreshHistoricalBtn">
+                            <i class="fas fa-sync-alt"></i> Refresh Chart
+                        </button>
+                    </div>
+
+                    <div class="historical-info">
+                        <div class="info-badge">
+                            <i class="fas fa-info-circle"></i>
+                            <span id="historicalInfoText">Showing data with realistic patterns including market cycles, weekend effects, and volatility</span>
+                        </div>
+                    </div>
+
+                    <!-- Technical Indicators Selection -->
+                    <div class="indicators-section">
+                        <h3><i class="fas fa-chart-line"></i> Technical Indicators</h3>
+                        <div class="indicators-controls">
+                            <div class="indicator-categories">
+                                <button class="category-btn active" data-category="all">All</button>
+                                <button class="category-btn" data-category="trend">Trend</button>
+                                <button class="category-btn" data-category="momentum">Momentum</button>
+                                <button class="category-btn" data-category="volatility">Volatility</button>
+                                <button class="category-btn" data-category="volume">Volume</button>
+                            </div>
+                            <div class="indicators-list" id="indicatorsList">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                        <div class="signals-panel" id="signalsPanel">
+                            <h4><i class="fas fa-bullhorn"></i> Trading Signals</h4>
+                            <div id="signalsList">
+                                <p class="no-signals">Select indicators to generate trading signals</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="historicalChart"></canvas>
+                    </div>
+
+                    <!-- Oscillator Chart for indicators that don't overlay -->
+                    <div class="chart-container" id="oscillatorChartContainer" style="display: none;">
+                        <h4>Oscillators</h4>
+                        <canvas id="oscillatorChart"></canvas>
+                    </div>
+
+                    <div class="historical-stats" id="historicalStats">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- Alerts Page -->
+            <div id="alerts-page" class="page">
+                <section class="alerts-section">
+                    <h2><i class="fas fa-bell"></i> Price Alerts</h2>
+                    <p class="page-description">Set price alerts to get notified when prices reach your target</p>
+
+                    <div class="alert-creation">
+                        <h3>Create New Alert</h3>
+                        <div class="alert-form">
+                            <select id="alertCrypto" class="form-input">
+                                <option value="">Select Cryptocurrency</option>
+                            </select>
+                            <select id="alertCondition" class="form-input">
+                                <option value="above">Price goes above</option>
+                                <option value="below">Price goes below</option>
+                            </select>
+                            <input type="number" id="alertPrice" class="form-input" placeholder="Target Price" step="0.01">
+                            <button id="createAlertBtn" class="btn-primary">Create Alert</button>
+                        </div>
+                    </div>
+
+                    <div class="alerts-list">
+                        <h3>Active Alerts</h3>
+                        <div id="alertsList">
+                            <p class="no-data">No alerts created yet</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Support Page -->
+            <div id="support-page" class="page">
+                <section class="support-section">
+                    <h2><i class="fas fa-headset"></i> Support Desk</h2>
+                    <p class="page-description">Get help with your trading experience</p>
+
+                    <div class="support-grid">
+                        <div class="support-card">
+                            <i class="fas fa-book"></i>
+                            <h3>Documentation</h3>
+                            <p>Learn how to use all features of CRYPTOMETER</p>
+                            <button class="btn-secondary">View Docs</button>
+                        </div>
+                        <div class="support-card">
+                            <i class="fas fa-video"></i>
+                            <h3>Video Tutorials</h3>
+                            <p>Watch step-by-step guides for beginners</p>
+                            <button class="btn-secondary">Watch Videos</button>
+                        </div>
+                        <div class="support-card">
+                            <i class="fas fa-comments"></i>
+                            <h3>Community</h3>
+                            <p>Join our Discord community for support</p>
+                            <button class="btn-secondary">Join Discord</button>
+                        </div>
+                        <div class="support-card">
+                            <i class="fas fa-envelope"></i>
+                            <h3>Contact Us</h3>
+                            <p>Send us an email for direct assistance</p>
+                            <button class="btn-secondary">Send Email</button>
+                        </div>
+                    </div>
+
+                    <div class="faq-section">
+                        <h3>Frequently Asked Questions</h3>
+                        <div class="faq-list">
+                            <div class="faq-item">
+                                <div class="faq-question">How do I start trading?</div>
+                                <div class="faq-answer">Click on any cryptocurrency in the dashboard and use the BUY/SELL buttons to execute trades with your virtual portfolio.</div>
+                            </div>
+                            <div class="faq-item">
+                                <div class="faq-question">Is this real money?</div>
+                                <div class="faq-answer">No, CRYPTOMETER uses virtual money for practice trading. You start with $10,000 USDT to test your trading strategies.</div>
+                            </div>
+                            <div class="faq-item">
+                                <div class="faq-question">How are prices updated?</div>
+                                <div class="faq-answer">Prices are simulated in real-time to mimic actual market behavior without using API calls.</div>
+                            </div>
+                            <div class="faq-item">
+                                <div class="faq-question">Can I reset my portfolio?</div>
+                                <div class="faq-answer">Yes, use the "Reset Portfolio" button to start over with fresh $10,000 USDT balance.</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- API Page -->
+            <div id="api-page" class="page">
+                <section class="api-section">
+                    <h2><i class="fas fa-code"></i> API Documentation</h2>
+                    <p class="page-description">Integrate CRYPTOMETER data into your applications</p>
+
+                    <div class="api-content">
+                        <div class="api-card">
+                            <h3>Getting Started</h3>
+                            <p>Access our mock API endpoints to retrieve cryptocurrency data</p>
+                            <div class="code-block">
+                                <code>
+const data = window.cryptoData;<br>
+const allCryptos = data.getAllCryptos();<br>
+const bitcoin = data.getCrypto('BTC');
+                                </code>
+                            </div>
+                        </div>
+
+                        <div class="api-card">
+                            <h3>Available Methods</h3>
+                            <ul class="api-methods">
+                                <li><code>getAllCryptos()</code> - Get all cryptocurrency data</li>
+                                <li><code>getCrypto(symbol)</code> - Get specific crypto by symbol</li>
+                                <li><code>getTopCryptos(count)</code> - Get top cryptos by market cap</li>
+                                <li><code>getTopGainers(count)</code> - Get top gaining cryptos</li>
+                                <li><code>getTopLosers(count)</code> - Get top losing cryptos</li>
+                                <li><code>getTrades(count)</code> - Get recent trades</li>
+                                <li><code>searchCryptos(query)</code> - Search for cryptocurrencies</li>
+                                <li><code>getMarketStats()</code> - Get overall market statistics</li>
+                            </ul>
+                        </div>
+
+                        <div class="api-card">
+                            <h3>Example Response</h3>
+                            <div class="code-block">
+                                <code>
+{<br>
+&nbsp;&nbsp;"symbol": "BTC",<br>
+&nbsp;&nbsp;"name": "Bitcoin",<br>
+&nbsp;&nbsp;"price": 43250.50,<br>
+&nbsp;&nbsp;"change24h": 2.45,<br>
+&nbsp;&nbsp;"volume24h": 28500000000,<br>
+&nbsp;&nbsp;"marketCap": 850000000000<br>
+}
+                                </code>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Settings Page -->
+            <div id="settings-page" class="page">
+                <section class="settings-section">
+                    <h2><i class="fas fa-cog"></i> Settings</h2>
+                    <p class="page-description">Customize your trading experience</p>
+
+                    <div class="settings-grid">
+                        <div class="settings-card">
+                            <h3>Display Settings</h3>
+                            <div class="setting-item">
+                                <label>Theme</label>
+                                <select class="form-input">
+                                    <option>Dark Mode</option>
+                                    <option>Light Mode</option>
+                                </select>
+                            </div>
+                            <div class="setting-item">
+                                <label>Currency</label>
+                                <select class="form-input">
+                                    <option>USD</option>
+                                    <option>EUR</option>
+                                    <option>GBP</option>
+                                </select>
+                            </div>
+                            <div class="setting-item">
+                                <label>Language</label>
+                                <select class="form-input">
+                                    <option>English</option>
+                                    <option>Spanish</option>
+                                    <option>French</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="settings-card">
+                            <h3>Notifications</h3>
+                            <div class="setting-item">
+                                <label>Price Alerts</label>
+                                <input type="checkbox" class="toggle-switch" checked>
+                            </div>
+                            <div class="setting-item">
+                                <label>Trade Notifications</label>
+                                <input type="checkbox" class="toggle-switch" checked>
+                            </div>
+                            <div class="setting-item">
+                                <label>Email Updates</label>
+                                <input type="checkbox" class="toggle-switch">
+                            </div>
+                        </div>
+
+                        <div class="settings-card">
+                            <h3>Trading Settings</h3>
+                            <div class="setting-item">
+                                <label>Default Order Type</label>
+                                <select class="form-input">
+                                    <option>Market Order</option>
+                                    <option>Limit Order</option>
+                                </select>
+                            </div>
+                            <div class="setting-item">
+                                <label>Confirmation Prompts</label>
+                                <input type="checkbox" class="toggle-switch" checked>
+                            </div>
+                            <div class="setting-item">
+                                <label>Auto-refresh Data</label>
+                                <input type="checkbox" class="toggle-switch" checked>
+                            </div>
+                        </div>
+
+                        <div class="settings-card">
+                            <h3>Data Source</h3>
+                            <div class="setting-item">
+                                <label>
+                                    <div>Use Real API Data</div>
+                                    <small style="color: #6b7280; font-size: 12px;">Get real-time prices from Binance and CoinGecko</small>
+                                </label>
+                                <input type="checkbox" id="dataSourceToggle" class="toggle-switch" checked>
+                            </div>
+                            <div style="padding: 12px; background: #1a1f2e; border-radius: 6px; margin-top: 10px;">
+                                <p style="font-size: 13px; color: #9ca3af; margin: 0;">
+                                    <i class="fas fa-info-circle" style="color: #3b82f6;"></i>
+                                    When enabled, prices are fetched from Binance API (primary) and CoinGecko API (fallback). Updates every 30 seconds.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="settings-card">
+                            <h3>Data Management</h3>
+                            <button class="btn-secondary full-width">Export Portfolio Data</button>
+                            <button class="btn-secondary full-width">Clear Transaction History</button>
+                            <button class="btn-danger full-width">Delete All Data</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Trading Modal -->
+    <div id="tradingModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="modalTitle">Trade Cryptocurrency</h2>
+            <div class="modal-body">
+                <div class="trade-info">
+                    <p><span id="modalCryptoName">Bitcoin</span> (<span id="modalCryptoSymbol">BTC</span>)</p>
+                    <p>Current Price: <strong id="modalPrice">0.00 USDT</strong></p>
+                    <p>Available Balance: <strong id="modalBalance">10,000.00 USDT</strong></p>
+                </div>
+                <div class="input-group">
+                    <label for="tradeAmount">Amount</label>
+                    <input type="number" id="tradeAmount" min="0.01" step="0.01" placeholder="Enter amount">
+                </div>
+                <div class="input-group">
+                    <label for="totalCost">Total Cost (USDT)</label>
+                    <input type="number" id="totalCost" readonly>
+                </div>
+                <div class="quick-buttons">
+                    <button class="quick-btn" data-percent="25">25%</button>
+                    <button class="quick-btn" data-percent="50">50%</button>
+                    <button class="quick-btn" data-percent="75">75%</button>
+                    <button class="quick-btn" data-percent="100">100%</button>
+                </div>
+                <div class="modal-actions">
+                    <button class="execute-trade-btn buy" id="executeBuyBtn">Buy</button>
+                    <button class="execute-trade-btn sell" id="executeSellBtn">Sell</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="apiService.js"></script>
+    <script src="cryptoData.js"></script>
+    <script src="indicators.js"></script>
+    <script src="chartWithIndicators.js"></script>
+    <script src="tradingSystem.js"></script>
+    <script src="router.js"></script>
+</body>
+</html>
