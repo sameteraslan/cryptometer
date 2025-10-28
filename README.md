@@ -7,6 +7,12 @@ A real-time cryptocurrency analytics dashboard with advanced charting, technical
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
 
+## 🌐 Live Demo
+
+**[View Live Demo](https://sameteraslan.github.io/cryptometer/)**
+
+Experience the full-featured crypto analytics dashboard in action!
+
 ## 🚀 Features
 
 ### 📈 Real-Time Market Data
